@@ -1,0 +1,27 @@
+/* W5 마이·개인정보·관리자 — mypage.tsx, privacy.tsx, admin.tsx */
+.settings-list, .danger-zone { margin-top: var(--space-4); }
+.danger-zone { border-color: var(--color-danger-border); }
+
+/* 관리자 */
+.admin-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); width: 100%; }
+.stat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+.stat { min-width: 0; display: grid; gap: 2px; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.stat span { color: var(--color-text-muted); font-size: var(--text-caption); font-weight: 600; }
+.stat strong { font-size: var(--text-h2); }
+.stat small { color: var(--color-text-subtle); font-size: var(--text-caption); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); margin-top: var(--space-3); }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+.table-wrap th, .table-wrap td { padding: var(--space-2) var(--space-3); text-align: left; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.table-wrap th { background: var(--color-surface-sunken); font-weight: 650; white-space: nowrap; }
+.table-wrap small { color: var(--color-text-subtle); }
+.audit-list { display: grid; gap: var(--space-2); font-size: var(--text-small); margin-top: var(--space-2); }
+.audit-list time { color: var(--color-text-subtle); }
+
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .admin-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-filters { grid-template-columns: 1fr; }
+}

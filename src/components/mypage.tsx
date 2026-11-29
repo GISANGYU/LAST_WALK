@@ -7,6 +7,7 @@ import { useState } from "react"
 import type { Pet, Profile } from "@/lib/contracts"
 import { api, formatDate, useData } from "./client"
 import { Failure, Loading } from "./ui"
+import { SignOutButton } from "./shell"
 
 const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(1) + "MB"
 
@@ -67,5 +68,7 @@ function Account({ profile, pets, refresh }: { profile: Profile; pets?: Pet[]; r
         {profile.adminRole && <li><Link href="/admin"><Shield size={18} aria-hidden="true"/> 관리자 ({profile.adminRole === "owner" ? "소유자" : "운영자"}) <ArrowRight size={16}/></Link></li>}
       </ul>
     </section>
+    {/* W0: 헤더에서 옮겨 온 로그아웃. W5에서 마이 재구성 시 위치 조정 */}
+    <div className="settings-list"><SignOutButton/></div>
   </div>
 }

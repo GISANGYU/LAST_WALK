@@ -1,0 +1,50 @@
+/* 기본 요소 — 리셋 이후의 타이포그래피·포커스·폼 기본값 */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh; background: var(--color-bg); color: var(--color-text);
+  font: var(--text-body)/var(--leading-body) var(--font-body);
+  word-break: keep-all; overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), select:enabled { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--color-accent-soft); color: var(--color-text); }
+
+h1, h2, h3 { line-height: var(--leading-heading); letter-spacing: -.02em; color: var(--color-text); text-wrap: balance; }
+h1 { font-size: var(--text-h1); font-weight: 750; }
+h2 { font-size: var(--text-h2); font-weight: 700; }
+h3 { font-size: var(--text-h3); font-weight: 680; }
+p, figcaption, small { overflow-wrap: anywhere; }
+small { font-size: var(--text-caption); }
+svg { flex: none; }
+.lucide { stroke-width: 1.75; }
+
+/* 정서 문장(편지 본문, 추억 제목, 랜딩 강조어) */
+.serif, .text-display { font-family: var(--font-display); letter-spacing: -.01em; }
+.text-display { font-size: var(--text-display); font-weight: 700; line-height: var(--leading-heading); }
+.text-muted { color: var(--color-text-muted); }
+.text-subtle { color: var(--color-text-subtle); }
+.text-small { font-size: var(--text-small); }
+.text-caption { font-size: var(--text-caption); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 입력 기본값 */
+label { min-width: 0; font-size: var(--text-small); font-weight: 650; color: var(--color-text); }
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea {
+  display: block; width: 100%; min-height: var(--touch); margin-top: var(--space-2);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text);
+  padding: .625rem .875rem; font: 400 var(--text-body)/1.5 var(--font-body);
+}
+input::placeholder, textarea::placeholder { color: var(--color-text-subtle); }
+input:disabled, select:disabled, textarea:disabled { background: var(--color-surface-sunken); color: var(--color-text-disabled); }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--color-danger); }
+textarea { resize: vertical; line-height: var(--leading-body); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--color-brand); inline-size: 1.25rem; block-size: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -13,7 +13,7 @@ test("360px에서 온보딩, 등록, 생성, 대표 지정, 비교, 재생성, �
   await expect(page.getByText("본문으로 건너뛰기")).toBeFocused()
   await page.getByRole("link",{ name:"로그인",exact:true }).click()
   await page.getByRole("button",{ name:"로컬 체험 시작" }).click()
-  await expect(page.getByRole("button",{ name:"로그아웃" })).toBeVisible({ timeout:30_000 })
+  await expect(page.getByRole("link",{ name:/^마이 · / })).toBeVisible({ timeout:30_000 })
   await expect(page.getByRole("heading",{ name:/환영해요/ })).toBeVisible()
   await page.getByRole("button",{ name:"반려동물 등록하기" }).click()
   await page.getByLabel("이름").fill("바람이")

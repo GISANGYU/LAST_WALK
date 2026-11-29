@@ -1,0 +1,31 @@
+/* W1 공개·인증 — 랜딩·로그인·온보딩 (dashboard.tsx Landing, login.tsx, onboarding.tsx) */
+.hero { display: grid; grid-template-columns: .9fr 1fr; min-height: 428px; overflow: hidden; border-radius: var(--radius-sheet); background: var(--color-surface-sunken); }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(var(--space-6), 4.4vw, var(--space-12)); }
+.hero h1 { font-size: var(--text-display); font-weight: 800; line-height: 1.25; letter-spacing: -.03em; }
+.hero h1 em { font-family: var(--font-display); font-style: normal; font-weight: 700; color: var(--color-accent-text); }
+.hero-description { color: var(--color-text-muted); line-height: 1.72; margin: var(--space-4) 0 var(--space-6); }
+.hero-art { position: relative; min-width: 0; margin: 0; min-height: 320px; background: var(--color-surface-sunken); }
+.hero-art img { object-fit: cover; object-position: center 52%; }
+.hero-art figcaption { position: absolute; bottom: var(--space-4); right: var(--space-4); color: var(--color-on-brand); background: var(--color-overlay); padding: .125rem .625rem; font-size: var(--text-caption); border-radius: var(--radius-pill); }
+
+.login-panel { margin-top: var(--space-3); }
+.login-panel h1 { margin: var(--space-3) 0 var(--space-2); }
+.login-panel > p { color: var(--color-text-muted); margin-bottom: var(--space-6); }
+.login-panel .form-stack { margin-top: var(--space-4); }
+
+.onboarding h1 { font-family: var(--font-display); }
+.feature-list { display: grid; gap: var(--space-4); }
+.feature-list li { display: flex; gap: var(--space-3); }
+.feature-list svg { color: var(--color-accent); margin-top: .2rem; width: var(--icon-nav); height: var(--icon-nav); }
+.feature-list div { display: grid; }
+.feature-list span { color: var(--color-text-muted); font-size: var(--text-small); }
+
+@media (max-width: 900px) {
+  .hero { min-height: 370px; }
+  .wide-break { display: none; }
+}
+@media (max-width: 730px) {
+  .hero { display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius-card); }
+  .hero-art { min-height: 0; aspect-ratio: 1.45; }
+  .hero-description { margin-block: var(--space-3) var(--space-4); }
+}

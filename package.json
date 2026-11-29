@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "audit:design": "node scripts/audit-design.mjs",
     "test:db-locks": "node tests/integration/postgres-locks.mjs",
     "reconcile": "node --env-file-if-exists=.env.local --conditions=react-server scripts/reconcile.ts",
     "seed:styles": "node --env-file-if-exists=.env.local --conditions=react-server scripts/seed-styles.ts",

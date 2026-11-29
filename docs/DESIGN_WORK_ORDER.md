@@ -273,6 +273,17 @@ AI로 만든 캐릭터는 사진을 참고한 그림이며 실제 반려동물�
 - 각 창의 완료 조건: `pnpm lint`, `pnpm typecheck`, `pnpm test` 통과 + 해당 화면 360/1280 스크린샷 첨부. 최종 통합 후 QA 창이 e2e 전체와 가상 사용자 재검토를 수행합니다.
 - 개발 서버는 **한 폴더에서 동시에 1개만** 띄웁니다(동시 실행 시 Turbopack 캐시 오염으로 무한 새로고침 재발 가능). 병렬 창은 각자 워크트리에서 다른 포트를 씁니다.
 
+#### W0 완료 메모 (2026-11-29)
+
+- **토큰**: `src/styles/tokens.css`가 색·글꼴·크기·간격·반경·그림자의 유일한 출처입니다(3.2~3.4 제안값 그대로, IMG-1·기획 시안 확정 시 이 파일 값만 교체). `pnpm audit:design`이 UI 코드의 하드코딩 색을 0건으로 강제하고, 사용자 화면에 남은 내부 용어(MOCK·OpenAI·원본 사진 등)를 경고로 보여 줍니다.
+- **CSS 소유**: `tokens.css`·`base.css`·`components.css`·`shell.css`는 W0 소유. 영역 파일은 창별 소유입니다 — `areas/public.css`(W1), `areas/home-pets.css`(W2, 기억 모드 `.memorial-mode` 포함), `areas/character.css`(W3), `areas/memories.css`(W4), `areas/account.css`(W5).
+- **폰트**: `next/font/google`의 Noto Sans KR(UI) + Gowun Batang(정서 문장, `.serif`/`.text-display` 또는 `var(--font-display)`). Pretendard로 바꿀 때는 `layout.tsx`에서 변수명 `--font-sans-loaded`만 유지하면 됩니다.
+- **공통 컴포넌트**(`src/components/ui.tsx`): `Button`/`ButtonLink`(variant: primary·secondary·tonal·ghost·danger·danger-confirm), `Card`(tone: keepsake·sunken), `Chip`/`ChipLink`/`Badge`, `Segmented`(mode="tabs"면 role=tab), `Sheet`(`<dialog>` 하단 시트), `StickyActionBar`(reason으로 비활성 이유 표시), `Field`(help·error를 aria로 연결), `Avatar`, `EmptyState`(art에 IMG-3 경로). 기존 `Empty`·`Failure`·`Loading`·`StatusChip`·`PetFilter`·`useUnsavedWarning`은 그대로 동작합니다.
+- **기존 클래스 호환**: `.button-quiet.button-danger`는 1차 삭제(회색 글자), `.button-danger` 단독은 최종 확인(빨강 채움)으로 바뀌었습니다. 비활성 버튼은 투명도 대신 회색 바탕입니다.
+- **셸**: 헤더 로그인은 텍스트 링크(화살표 제거), 로그인 후에는 마이로 가는 아바타(W2가 `pet-switcher`로 교체). 로그아웃은 `SignOutButton`으로 마이 하단에 임시 배치(W5가 위치 조정). 하단 탭 라벨 "스튜디오/보관함"(A0 승인 전). 입력 화면(`isInputScreen`)에서는 하단 탭을 숨기고 `.with-action-bar` 여백을 둡니다 — 각 입력 화면은 저장 버튼을 `StickyActionBar`로 옮겨 주세요. 푸터의 `/about`·`/terms`·`/privacy-policy`·`/help` 링크는 W1이 페이지를 만들 때까지 404입니다.
+- **문구**: `src/copy/ko.ts`(셸·공통 문구). 새 화면 문구도 영역별 키로 추가하는 것을 권장합니다.
+- **e2e**: 헤더 로그아웃 버튼 확인 → 마이 아바타 링크 확인으로 1줄 수정.
+
 ### 6.2 Codex 이미지 작업
 
 상세 프롬프트·사양·파일명은 [CODEX_IMAGE_BRIEF.md](CODEX_IMAGE_BRIEF.md).

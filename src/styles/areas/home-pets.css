@@ -1,0 +1,54 @@
+/* W2 홈·반려동물 — dashboard.tsx(Home), pet-editor.tsx, pet-profile.tsx, pet-switcher.tsx */
+.dashboard-section { margin-top: var(--space-12); scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.home-heading { margin-top: 0; }
+.home-heading h1 { font-family: var(--font-display); }
+
+.pet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.pet-card { min-width: 0; border-radius: var(--radius-card); border: 1px solid var(--color-border); background: var(--color-surface); overflow: hidden; padding: var(--space-4); display: grid; gap: var(--space-4); }
+.pet-card-info { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.pet-card-info > div { min-width: 0; }
+.pet-card-info p { color: var(--color-text-muted); font-size: var(--text-small); margin-top: 2px; }
+.pet-thumb { display: grid; place-items: center; flex: 0 0 3.5rem; height: 3.5rem; position: relative; border-radius: var(--radius-pill); overflow: hidden; background: var(--color-surface-sunken); color: var(--color-brand); }
+.pet-thumb img { object-fit: cover; }
+.pet-open { margin-left: auto; color: var(--color-text-subtle); }
+
+.home-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-6); align-items: stretch; }
+.rep-card { margin: 0; border-radius: var(--radius-card); background: var(--color-surface); overflow: hidden; display: flex; flex-direction: column; min-width: 0; box-shadow: var(--shadow-keepsake); }
+.rep-image { position: relative; aspect-ratio: 1; background: var(--color-surface-sunken); }
+.rep-image img { object-fit: contain; }
+.rep-card figcaption { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); font-weight: 650; font-size: var(--text-small); }
+.rep-empty { flex: 1; min-height: 14rem; display: grid; place-content: center; justify-items: center; gap: var(--space-2); text-align: center; padding: var(--space-6); color: var(--color-text-muted); font-size: var(--text-small); }
+.rep-empty svg { color: var(--color-accent); }
+.rep-empty strong { color: var(--color-text); font-size: var(--text-body); }
+.cta-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); align-content: start; }
+.cta { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-3); align-items: center; min-height: 4.5rem;
+  padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); text-decoration: none; }
+.cta:hover { border-color: var(--color-brand); }
+.cta svg { grid-row: span 2; color: var(--color-brand); width: var(--icon-nav); height: var(--icon-nav); }
+.cta span { color: var(--color-text-muted); font-size: var(--text-small); }
+.profile-links { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-6); }
+
+.profile-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--space-4); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.facts dt { color: var(--color-text-subtle); font-size: var(--text-caption); }
+.facts dd { font-weight: 650; }
+.studio-pick { display: block; }
+.studio-pick .pet-card-info > span:nth-child(2) { display: grid; min-width: 0; }
+.studio-pick small { color: var(--color-text-muted); font-size: var(--text-small); }
+.studio-note { display: flex; gap: var(--space-2); align-items: center; margin-top: var(--space-6); }
+
+/* 기억 모드 — lifeStatus=deceased 화면을 감싸는 요소에 .memorial-mode */
+.memorial-mode { --color-accent: var(--color-memorial); --color-accent-text: var(--color-memorial); --color-accent-soft: var(--color-memorial-soft); }
+
+@media (max-width: 900px) {
+  .pet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 730px) {
+  .dashboard-section { margin-top: var(--space-8); }
+  .home-feature, .profile-grid { grid-template-columns: 1fr; }
+  .profile-links { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .pet-grid { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
+}

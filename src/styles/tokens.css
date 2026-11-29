@@ -1,0 +1,117 @@
+/*
+ * LAST WALK design tokens — "늦은 오후의 산책길"
+ * 이 파일이 색·글꼴·간격·반경·그림자의 유일한 출처입니다.
+ * 다른 CSS·컴포넌트에는 색 값을 직접 쓰지 않고 반드시 var(--color-*)를 씁니다(`pnpm audit:design`).
+ * 기획자 시안(A8)이 확정되면 이 파일의 값만 바꿉니다. 이름은 의미 기반이라 다크 모드(A5)도 값 교체로 대응합니다.
+ */
+:root {
+  /* 배경·표면 (60·30) */
+  --color-bg: #faf7f1;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f3eee4;
+  --color-surface-letter: #fffdf6;
+
+  /* 선 */
+  --color-border: #e7e0d3;
+  --color-border-strong: #d6cdbc;
+
+  /* 글자 */
+  --color-text: #2a2622;
+  --color-text-muted: #5e574f;
+  --color-text-subtle: #73695f;
+  --color-text-disabled: #8f857a;
+  --color-on-brand: #ffffff;
+
+  /* 브랜드 — 기본 버튼 1개, 활성 탭, 링크에만 */
+  --color-brand: #2f5a47;
+  --color-brand-strong: #234536;
+  --color-brand-soft: #e5eee7;
+  --color-brand-soft-hover: #d7e5da;
+
+  /* 정서 강조 — 날짜·기념일, 대표 배지, 편지 포인트. --color-accent는 14px 이하 글자 금지 */
+  --color-accent: #c8743e;
+  --color-accent-text: #9e5426;
+  --color-accent-soft: #fbebdd;
+
+  /* 기억 모드 — 무지개다리를 건넌 반려동물 화면에서만 */
+  --color-memorial: #6e6a86;
+  --color-memorial-soft: #eeecf4;
+
+  /* 상태 */
+  --color-success: #2f7a4f;
+  --color-success-soft: #e3f1e8;
+  --color-warning: #8a5e0f;
+  --color-warning-soft: #f8eed8;
+  --color-danger: #b23a2e;
+  --color-danger-soft: #fbeae7;
+  --color-danger-border: #ecc9c3;
+  --color-info: #3d6b8c;
+  --color-info-soft: #e4edf4;
+  --color-neutral-soft: #efebe3;
+
+  /* 이미지 위 오버레이 */
+  --color-overlay: rgb(42 38 34 / .82);
+  --color-backdrop: rgb(28 25 22 / .62);
+  --color-focus: var(--color-accent);
+
+  /* 관리자 — 사용자 화면과 구분되는 중립 회색 */
+  --color-admin-bg: #f4f3f0;
+  --color-admin-header: #e9e7e2;
+
+  /* 글꼴 (layout.tsx의 next/font 변수) */
+  --font-body: var(--font-sans-loaded), "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-display: var(--font-serif-loaded), "Batang", "AppleMyungjo", Georgia, serif;
+
+  /* 크기 단계 (모바일 기준; 데스크톱은 아래 미디어 쿼리에서 +2~4px) */
+  --text-display: 1.875rem; /* 30 */
+  --text-h1: 1.5rem;        /* 24 */
+  --text-h2: 1.25rem;       /* 20 */
+  --text-h3: 1.0625rem;     /* 17 */
+  --text-body: 1rem;        /* 16 */
+  --text-small: .875rem;    /* 14 */
+  --text-caption: .75rem;   /* 12 */
+  --leading-body: 1.65;
+  --leading-heading: 1.3;
+
+  /* 간격 4px 단위 */
+  --space-1: .25rem;  /* 4 */
+  --space-2: .5rem;   /* 8 */
+  --space-3: .75rem;  /* 12 */
+  --space-4: 1rem;    /* 16 */
+  --space-6: 1.5rem;  /* 24 */
+  --space-8: 2rem;    /* 32 */
+  --space-12: 3rem;   /* 48 */
+
+  /* 반경 */
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+  --radius-thumb: 10px;
+
+  /* 그림자 1단계 — "소장품"(대표 캐릭터 등)에만 */
+  --shadow-keepsake: 0 1px 2px rgb(42 38 34 / .06), 0 4px 16px rgb(42 38 34 / .05);
+  --shadow-raised: 0 1px 2px rgb(42 38 34 / .08);
+  --shadow-float: 0 -1px 0 var(--color-border), 0 -6px 20px rgb(42 38 34 / .06);
+
+  /* 레이아웃 */
+  --page-max: 1136px;
+  --page-gutter: 16px;
+  --header-height: 3.5rem;
+  --tab-height: 4rem;
+  --action-bar-height: 4.5rem;
+  --touch: 44px;
+  --icon-inline: 20px;
+  --icon-nav: 24px;
+}
+
+@media (min-width: 731px) {
+  :root {
+    --text-display: 2.125rem; /* 34 */
+    --text-h1: 1.75rem;       /* 28 */
+    --text-h2: 1.375rem;      /* 22 */
+    --text-h3: 1.125rem;      /* 18 */
+    --page-gutter: 36px;
+    --header-height: 4.25rem;
+  }
+}
