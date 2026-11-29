@@ -1,0 +1,12 @@
+.next/
+node_modules/
+.pnpm-store/
+.last-walk/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+*.log
+supabase/.temp/

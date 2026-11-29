@@ -1,0 +1,10 @@
+{
+  "provider": "openai",
+  "model": "REPLACE_WITH_ENABLED_MODEL",
+  "version": "REPLACE_e.g._2026-12-01",
+  "maxRequestUsd": "REPLACE_WITH_CONSERVATIVE_CEILING",
+  "usdPerMillion": { "textInput": "REPLACE", "imageInput": "REPLACE", "imageOutput": "REPLACE" },
+  "sourceUrl": "https://openai.com/api/pricing/",
+  "checkedOn": "REPLACE_YYYY-MM-DD",
+  "effectiveFrom": "REPLACE_e.g._2026-12-01T00:00:00Z"
+}

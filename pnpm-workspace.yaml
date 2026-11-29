@@ -1,0 +1,13 @@
+packages:
+  - '.'
+nodeLinker: hoisted
+storeDir: .last-walk/pnpm-store
+cacheDir: .last-walk/pnpm-cache
+allowBuilds:
+  sharp: true
+  supabase: true
+  esbuild: true
+  unrs-resolver: false
+minimumReleaseAgeExclude:
+  - '@electric-sql/pglite@0.6.1'
+  - lucide-react@1.83.0
