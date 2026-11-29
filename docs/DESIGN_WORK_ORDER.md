@@ -275,7 +275,7 @@ AI로 만든 캐릭터는 사진을 참고한 그림이며 실제 반려동물�
 
 #### W0 완료 메모 (2026-11-29)
 
-- **토큰**: `src/styles/tokens.css`가 색·글꼴·크기·간격·반경·그림자의 유일한 출처입니다(3.2~3.4 제안값 그대로, IMG-1·기획 시안 확정 시 이 파일 값만 교체). `pnpm audit:design`이 UI 코드의 하드코딩 색을 0건으로 강제하고, 사용자 화면에 남은 내부 용어(MOCK·OpenAI·원본 사진 등)를 경고로 보여 줍니다.
+- **토큰**: `src/styles/tokens.css`가 색·글꼴·크기·간격·반경·그림자의 유일한 출처입니다(3.2~3.4 제안값 + IMG-1 대비 검증 반영: `--color-memorial-text` #625D79 추가, 성공 #286841, 상태 칩 배경 4종. 팀 리뷰·기획 시안 확정 시 이 파일 값만 교체). `pnpm audit:design`이 UI 코드의 하드코딩 색을 0건으로 강제하고, 사용자 화면에 남은 내부 용어(MOCK·OpenAI·원본 사진 등)를 경고로 보여 줍니다.
 - **CSS 소유**: `tokens.css`·`base.css`·`components.css`·`shell.css`는 W0 소유. 영역 파일은 창별 소유입니다 — `areas/public.css`(W1), `areas/home-pets.css`(W2, 기억 모드 `.memorial-mode` 포함), `areas/character.css`(W3), `areas/memories.css`(W4), `areas/account.css`(W5).
 - **폰트**: `next/font/google`의 Noto Sans KR(UI) + Gowun Batang(정서 문장, `.serif`/`.text-display` 또는 `var(--font-display)`). Pretendard로 바꿀 때는 `layout.tsx`에서 변수명 `--font-sans-loaded`만 유지하면 됩니다.
 - **공통 컴포넌트**(`src/components/ui.tsx`): `Button`/`ButtonLink`(variant: primary·secondary·tonal·ghost·danger·danger-confirm), `Card`(tone: keepsake·sunken), `Chip`/`ChipLink`/`Badge`, `Segmented`(mode="tabs"면 role=tab), `Sheet`(`<dialog>` 하단 시트), `StickyActionBar`(reason으로 비활성 이유 표시), `Field`(help·error를 aria로 연결), `Avatar`, `EmptyState`(art에 IMG-3 경로). 기존 `Empty`·`Failure`·`Loading`·`StatusChip`·`PetFilter`·`useUnsavedWarning`은 그대로 동작합니다.

@@ -113,7 +113,7 @@
 .badge svg { width: 14px; height: 14px; }
 .badge-accent, .rep-chip { background: var(--color-accent-soft); color: var(--color-accent-text); }
 .badge-brand { background: var(--color-brand-soft); color: var(--color-brand-strong); }
-.badge-memorial { background: var(--color-memorial-soft); color: var(--color-memorial); }
+.badge-memorial { background: var(--color-memorial-soft); color: var(--color-memorial-text); }
 .badge-overlay, .count-chip, .mock-chip { background: var(--color-overlay); color: var(--color-on-brand); }
 .rep-chip, .count-chip { position: absolute; top: var(--space-2); left: var(--space-2); display: inline-flex; align-items: center; gap: var(--space-1);
   padding: .125rem .5rem; border-radius: var(--radius-pill); font-weight: 700; font-size: var(--text-caption); }
@@ -184,7 +184,7 @@
 .avatar-sm { --avatar-size: 2rem; }
 .avatar-lg { --avatar-size: 4.5rem; }
 .avatar-xl { --avatar-size: 6rem; }
-.avatar-memorial { background: var(--color-memorial-soft); color: var(--color-memorial); }
+.avatar-memorial { background: var(--color-memorial-soft); color: var(--color-memorial-text); }
 
 /* ── 빈 상태 ─────────────────────────────────────────── */
 .empty, .empty-state {

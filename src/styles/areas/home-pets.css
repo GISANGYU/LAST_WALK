@@ -38,7 +38,7 @@
 .studio-note { display: flex; gap: var(--space-2); align-items: center; margin-top: var(--space-6); }
 
 /* 기억 모드 — lifeStatus=deceased 화면을 감싸는 요소에 .memorial-mode */
-.memorial-mode { --color-accent: var(--color-memorial); --color-accent-text: var(--color-memorial); --color-accent-soft: var(--color-memorial-soft); }
+.memorial-mode { --color-accent: var(--color-memorial); --color-accent-text: var(--color-memorial-text); --color-accent-soft: var(--color-memorial-soft); }
 
 @media (max-width: 900px) {
   .pet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -34,19 +34,20 @@
   --color-accent-soft: #fbebdd;
 
   /* 기억 모드 — 무지개다리를 건넌 반려동물 화면에서만 */
-  --color-memorial: #6e6a86;
+  --color-memorial: #6e6a86;      /* 포인트 선·아이콘 */
+  --color-memorial-text: #625d79; /* 연한 라벤더 위 글자 5.34:1 (IMG-1 검증) */
   --color-memorial-soft: #eeecf4;
 
   /* 상태 */
-  --color-success: #2f7a4f;
-  --color-success-soft: #e3f1e8;
+  --color-success: #286841; /* #2F7A4F는 칩 배경 위 4.49:1로 미달 → IMG-1 제안값 */
+  --color-success-soft: #e5f1e8;
   --color-warning: #8a5e0f;
-  --color-warning-soft: #f8eed8;
+  --color-warning-soft: #fbf0d7;
   --color-danger: #b23a2e;
-  --color-danger-soft: #fbeae7;
+  --color-danger-soft: #fbe9e5;
   --color-danger-border: #ecc9c3;
   --color-info: #3d6b8c;
-  --color-info-soft: #e4edf4;
+  --color-info-soft: #e7f0f6;
   --color-neutral-soft: #efebe3;
 
   /* 이미지 위 오버레이 */
