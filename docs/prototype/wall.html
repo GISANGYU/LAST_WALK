@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마지막 산책 · 미디어월</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="wall-page">
+<figure class="walk-scene walk-scene-full" id="scene" aria-label="미디어월 장면">
+  <img alt="" hidden>
+  <figcaption class="walk-scene-caption"><span>미디어월 데모</span><strong></strong></figcaption>
+</figure>
+<p class="wall-hint" id="hint" hidden>앱 화면에서 '미디어월 창 열기'로 열어 주세요</p>
+<script type="module">
+  import { scenes, channelName, renderScene } from "./demo.js"
+  const figure = document.getElementById("scene")
+  renderScene(figure, "ready")
+  const id = location.hash.slice(1)
+  if (/^[a-f0-9-]{36}$/i.test(id) && typeof BroadcastChannel !== "undefined") {
+    const channel = new BroadcastChannel(channelName(id))
+    channel.onmessage = ({ data }) => {
+      if (typeof data === "string" && Object.hasOwn(scenes, data)) renderScene(figure, data)
+    }
+    channel.postMessage("wall-open")
+    window.addEventListener("pagehide", () => channel.close())
+  } else document.getElementById("hint").hidden = false
+</script>
+</body>
+</html>
