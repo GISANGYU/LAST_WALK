@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/*
+ * 순서: 토큰 → 기본 요소 → 공통 컴포넌트 → 셸 → 영역별
+ * 영역 파일은 작업 창(W1~W5)별 소유입니다. docs/DESIGN_WORK_ORDER.md 6.1 참조.
+ * 색은 tokens.css에서만 정의합니다(`pnpm audit:design`이 확인).
+ */
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/components.css";
+@import "../styles/shell.css";
+@import "../styles/areas/public.css";
+@import "../styles/areas/home-pets.css";
+@import "../styles/areas/character.css";
+@import "../styles/areas/memories.css";
+@import "../styles/areas/account.css";
+@import "../styles/areas/walk.css";
